@@ -26,11 +26,11 @@ const CONFIG = {
   dogPhoto: "cane-principale.jpg",
 
   // Evento — lascia i segnaposto finché non hai i dati reali.
-  date: "[DA COMPILARE]",          // es. "12 settembre 2026"
-  time: "[DA COMPILARE]",          // es. "11:30"
-  venueName: "[DA COMPILARE]",
-  address: "[DA COMPILARE]",
-  mapsUrl: "",                     // es. "https://maps.google.com/?q=..."
+  date: "13 dicembre 2026",        // formato "giorno mese anno": serve per il calendario
+  time: "20:30",
+  venueName: "Masseria Sabatini",
+  address: "Via Maria d'Enghien, 4, 73100 Lecce LE",
+  mapsUrl: "https://www.google.com/maps/place//data=!4m2!3m1!1s0x13442dfe7051e689:0xd53f9c672106491c?sa=X&ved=1t:8290&ictx=111",
   notes: "",                       // indicazioni pratiche opzionali, es. dress code o parcheggio — lascia "" per nascondere la riga
 
   // Messaggio finale "del cane" dopo lo sblocco e nota a piè di pagina.
@@ -44,7 +44,7 @@ const CONFIG = {
   // Numero in formato internazionale senza "+" (es. "393331234567").
   // Se lasciato vuoto, il pulsante apre comunque WhatsApp con il testo
   // pronto, senza destinatario preimpostato.
-  whatsappNumber: "",
+  whatsappNumber: "393889885483",
   whatsappMessage:
     "Ci sarò! 🎓 Ho superato la selezione del cane, non mi perdo la laurea in {degree} di {name} il {date}.",
 
