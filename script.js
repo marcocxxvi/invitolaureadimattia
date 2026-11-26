@@ -17,8 +17,8 @@ const CONFIG = {
   degree: "Scienze Motorie",
 
   // Il cane: nome e "titolo ufficiale" ironico mostrato sotto la sua foto.
-  // Se non conosci il nome del cane, sostituisci "il cane" col nome vero.
-  dogName: "il cane",
+  // Il nome compare nei testi al posto di {dog}.
+  dogName: "Tito",
   dogTitle: "Direttore delle Selezioni",
   // Percorso della foto del cane: la stessa immagine è usata sia nella
   // schermata iniziale sia in quella del test. Vedi il README per dove
@@ -36,9 +36,9 @@ const CONFIG = {
   // Messaggio finale "del cane" dopo lo sblocco e nota a piè di pagina.
   // dogSignoff ha due varianti: superamento pulito del test, oppure
   // accesso concesso "per grazia" dopo aver fallito tutti i tentativi.
-  dogSignoffClean: "Approvato senza riserve. Raro, ma accade.",
-  dogSignoffGrace: "Tre tentativi falliti. Ti ammettiamo per sfinimento, non per merito.",
-  finalLine: "Il fascicolo è ufficialmente chiuso.",
+  dogSignoffClean: "{dog} approva senza riserve. Raro, ma accade.",
+  dogSignoffGrace: "Tre tentativi falliti. {dog} ti ammette per sfinimento, non per merito.",
+  finalLine: "{dog} ha chiuso il fascicolo. Ci vediamo lì.",
 
   // Conferma presenza via WhatsApp.
   // Numero in formato internazionale senza "+" (es. "393331234567").
@@ -46,7 +46,7 @@ const CONFIG = {
   // pronto, senza destinatario preimpostato.
   whatsappNumber: "393889885483",
   whatsappMessage:
-    "Ci sarò! 🎓 Ho superato la selezione del cane, non mi perdo la laurea in {degree} di {name} il {date}.",
+    "Ci sarò! 🎓 Ho superato la selezione di {dog}, non mi perdo la laurea in {degree} di {name} il {date}.",
 
   // Parametri del test di reattività.
   maxAttempts: 3,              // attenzione: l'HTML ha 3 pallini pronti; cambiare questo numero richiede aggiungere/togliere pallini in index.html
@@ -116,10 +116,18 @@ function isPlaceholder(value) {
   return !value || value.trim() === "" || value.trim().startsWith("[");
 }
 
+// Sostituisce il segnaposto {dog} con il nome del cane.
+function withDog(text) {
+  return text.split("{dog}").join(CONFIG.dogName);
+}
+
 function applyConfig() {
   document.querySelectorAll("#nameInline, #nameInline2").forEach(el => {
     el.textContent = CONFIG.name;
   });
+  document.getElementById("dogNameInline").textContent = CONFIG.dogName;
+  dogImgIntro.alt = `${CONFIG.dogName}, il cane di ${CONFIG.name}`;
+  dogImgGame.alt = `${CONFIG.dogName}, il cane di ${CONFIG.name}`;
   document.getElementById("degreeInlineIntro").textContent = CONFIG.degree;
   dogTitleTag.textContent = CONFIG.dogTitle;
   attemptsInBriefing.textContent = CONFIG.maxAttempts;
@@ -148,10 +156,10 @@ function applyConfig() {
     detailNotesRow.style.display = "none";
   }
 
-  finalLineEl.textContent = CONFIG.finalLine;
+  finalLineEl.textContent = withDog(CONFIG.finalLine);
 
   // Link WhatsApp con messaggio precompilato
-  const text = CONFIG.whatsappMessage
+  const text = withDog(CONFIG.whatsappMessage)
     .replace("{degree}", CONFIG.degree)
     .replace("{name}", CONFIG.name)
     .replace("{date}", CONFIG.date);
@@ -330,7 +338,7 @@ function startAttempt() {
 
   gameActive = true;
   lastTimestamp = null;
-  setVerdict(attemptsUsed === 0 ? "Fermalo nella zona verde quando vuoi." : "Di nuovo. Concentrazione.", null);
+  setVerdict(attemptsUsed === 0 ? `${CONFIG.dogName} ti osserva. Fermalo nella zona verde.` : "Di nuovo. Concentrazione.", null);
   rafId = requestAnimationFrame(tick);
 }
 
@@ -422,7 +430,7 @@ function completeTest(isGrace) {
   triggerStamp();
   spawnInkFlecks();
 
-  dogSignoff.textContent = isGrace ? CONFIG.dogSignoffGrace : CONFIG.dogSignoffClean;
+  dogSignoff.textContent = withDog(isGrace ? CONFIG.dogSignoffGrace : CONFIG.dogSignoffClean);
 
   window.setTimeout(() => {
     goTo(screenGame, screenReveal);
